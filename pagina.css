@@ -1,0 +1,518 @@
+:root {
+    --bg: #f6f6f6;
+    --card-bg: #fff;
+    --dark: #071028;
+    --yellow: #f6c84c;
+    --muted: #6b7280;
+    --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    --container-w: 1200px;
+    --gap: 28px;
+}
+
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html,
+body {
+    height: 100%;
+    background: var(--bg);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+body {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px
+}
+
+/* Card grid: 3 columnas (izq - medio - derecha) */
+.card {
+    width: 100%;
+    max-width: var(--container-w);
+    background: var(--card-bg);
+    display: grid;
+    grid-template-columns: 340px 260px 1fr;
+    /* <- ajustado a la plantilla */
+    gap: var(--gap);
+    box-shadow: var(--shadow);
+    padding: 36px;
+    border-radius: 8px;
+    align-items: start;
+    /* importante: alinea al top para que los bloques empiecen iguales */
+    position: relative;
+}
+
+
+
+/* --- Left panel --- */
+.left {
+    background: #0b1630;
+    color: white;
+    border-radius: 4px;
+    position: relative;
+    padding: 40px 30px;
+    min-height: 760px;
+    /* <- aumenta alto para que cubra todo el card como en la imagen */
+    overflow: visible;
+     width: 280px; 
+     margin-left: 55px;    
+}
+
+/* Yellow corner pieces (top + bottom) */
+.left .corner {
+    position: absolute;
+    left: -18px;              /* hace que sobresalga del panel */
+    width: 85px;
+    height: 45px;
+    
+    transform: skewX(-25deg); /* inclinación correcta */
+    z-index: 10;
+    border-radius: 4px;
+}
+
+/* TOP corner */
+.left .corner.top {
+    top: 66px;
+    margin-left: 105px;
+}
+
+/* BOTTOM corner */
+.left .corner.bottom {
+    bottom: 0;
+    margin-left: 1005px;
+}
+
+/* Photo area - círculo grande con borde blanco */
+.photo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 3px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 0;
+    
+}
+
+.photo-outer {
+    width: 280px;
+    height: 290px;
+    border-radius: 50%;
+    padding: 10px;
+    background: var(--yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    margin-top: -46px;
+     position: relative;   /* crear nuevo contexto para la foto */
+    z-index: 4;
+}
+
+.photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    border: 10px solid #fff;
+    /* borde blanco grueso alrededor de la foto */
+    box-sizing: content-box;
+}
+
+/* small yellow accent under photo (estético) */
+.corner-photo {
+    position: absolute;
+    left: 18px;
+    bottom: -18px;
+    width: 48px;
+    height: 28px;
+    
+    transform: skewX(-18deg);
+    z-index: 1
+}
+
+.corner-img {
+    width: 115px;
+    height: 115px;
+    background: #f5c533; /* Amarillo */
+    position: absolute;
+    clip-path: polygon(50 50, 100% 50, 60 100%); /* Triángulo perfecto */
+    z-index: 3; 
+    top: -43px;
+    margin-right: -5px;
+}
+
+/* Arriba izquierda */
+.corner-img.top-left {
+    top: -43px;
+    left: -30px;
+}
+
+/* Abajo derecha */
+.corner-img.bottom-right {
+    bottom: -28px;
+    right: -28px;
+}
+
+/* Name block */
+.name-block {
+    margin-top: 18px;
+    text-align: left;
+    padding-left: 6px
+}
+
+.small-name {
+    font-size: 18px;
+    color: #dbe9ff;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px
+}
+
+.big-name {
+    font-size: 44px;
+    color: var(--yellow);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    line-height: 1
+}
+
+.role {
+    font-size: 12px;
+    color: #cfe0ff;
+    letter-spacing: 0.18em;
+    margin-bottom: 18px
+}
+
+/* About text */
+.about {
+    margin-top: 12px;
+    color: #c9d6e8;
+    font-size: 13px;
+    line-height: 1.6;
+    padding-right: 6px
+}
+
+/* --- Middle column (narrow) --- */
+.middle {
+    padding-top: 6px;
+    padding-bottom: 6px
+}
+
+.block {
+    margin-bottom: 22px
+}
+
+/* Label amarillo con triángulo negro */
+.label {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    background: var(--yellow);
+    border-radius: 2px;
+    position: relative;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.06em;
+    font-size: 12px;
+    margin-bottom: 12px;
+    -webkit-clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0% 100%);
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0% 100%);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.03) inset;
+        width: 170px;
+}
+
+.label::after {
+    content: "";
+    position: absolute;
+    right: -6px;
+    top: 0;
+    width: 18px;
+    height: 100%;
+    background: linear-gradient(135deg, #111 0%, #111 100%);
+    /* triángulo negro */
+    -webkit-clip-path: polygon(0 0, 100% 50%, 0 100%);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transform: translateX(6px);
+}
+
+/* Label tamaños */
+.label.w-medium {
+    width: 170px
+}
+
+.label.w-large {
+    width: 200px
+}
+
+/* Contact list */
+.contact-list {
+    list-style: none;
+    margin-top: 8px
+}
+
+.contact-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(10, 10, 10, 0.03)
+}
+
+.icon {
+    width: 36px;
+    height: 36px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--dark);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06)
+}
+
+.c-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--dark)
+}
+
+.c-value {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px
+}
+
+/* Skills */
+.skills {
+    margin-top: 6px
+}
+
+.skill-row {
+    margin-bottom: 14px
+}
+
+.skill-name {
+    font-size: 13px;
+    color: var(--dark);
+    font-weight: 700;
+    margin-bottom: 8px
+}
+
+.skill-bar {
+    background: #eef0f2;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    position: relative;
+}
+
+.skill-fill {
+    height: 100%;
+    background: var(--yellow);
+    border-radius: 20px;
+    transition: width .6s ease;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+}
+
+/* Hobbies styles */
+.hobbies {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 12px;
+    margin-top: 8px;
+    color: var(--dark);
+    font-size: 13px
+}
+
+/* --- Right column (wide) --- */
+.right {
+    padding-top: 6px;
+    padding-bottom: 6px
+}
+
+.right-block {
+    margin-bottom: 22px
+}
+
+/* Right label (alineado similar al mock) */
+.right-label {
+    background: var(--yellow);
+    display: inline-flex;
+    padding-left: 12px;
+    padding-right: 18px;
+    position: relative
+}
+
+.right-label::after {
+    content: "";
+    position: absolute;
+    right: -8px;
+    top: 0;
+    width: 26px;
+    height: 100%;
+    background: linear-gradient(135deg, #111 0%, #111 100%);
+    -webkit-clip-path: polygon(0 0, 100% 0, 0% 100%);
+    clip-path: polygon(0 0, 100% 0, 0% 100%);
+    transform: translateX(8px);
+}
+
+/* Right list items */
+.right-list {
+    margin-top: 12px
+}
+
+.item {
+    display: flex;
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px dashed rgba(10, 10, 10, 0.04)
+}
+
+.item-left {
+    width: 180px;
+    flex-shrink: 0
+}
+
+.item-title {
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--dark);
+    text-transform: uppercase
+}
+
+.item-date {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px
+}
+
+.item-right {
+    flex: 1
+}
+
+.item-school {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--dark)
+}
+
+.item-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.5
+}
+
+@media (max-width: 900px) {
+    .card {
+        grid-template-columns: 300px 220px 1fr;
+        padding: 30px; 
+    }
+
+    .left {
+    
+        width: 300px;
+        margin-left: 30px; 
+    }
+    
+    
+    .left .corner.top {
+        margin-left: 65px; 
+    }
+    .left .corner.bottom {
+        margin-left: 975px; 
+    }
+
+   
+    .photo-outer {
+        width: 250px;
+        height: 250px;
+        margin-top: -65px; 
+    }
+    
+    
+    .item-left {
+        width: 150px;
+    }
+}
+
+
+@media (max-width: 900px) {
+    body {
+        padding: 20px 10px; 
+    }
+    
+    .card {
+        
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .left {
+        width: 100%;
+        min-height: auto; 
+        margin-left: 0; 
+        padding: 30px 20px;
+        order: -1; 
+    }
+    .left .corner, 
+    .corner-img, 
+    .corner-photo {
+        display: none;
+    }
+
+    /* Reajustamos el área de la foto en móvil */
+    .photo-area {
+        margin-top: 0;
+        /* Hacemos que la foto aparezca en la parte superior izquierda */
+        align-items: flex-start;
+        flex-direction: row; /* La foto y el nombre/rol estarán lado a lado */
+        gap: 15px;
+    }
+    
+    .photo-outer {
+        width: 100px; /* Hacemos la foto más pequeña */
+        height: 100px;
+        margin-top: 0;
+        box-shadow: none;
+    }
+    
+    /* El bloque de nombre se alinea al lado de la foto */
+    .name-block {
+        margin-top: 5px;
+        padding-left: 0;
+    }
+    
+    .big-name {
+        font-size: 32px;
+    }
+    
+    /* Las columnas media y derecha no necesitan cambios de grid ya que .card es 1fr */
+
+    /* Apilamos los bloques de experiencia/educación */
+    .item {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    /* El ancho de la fecha/título ahora es 100% */
+    .item-left {
+        width: 100%;
+    }
+    
+    .hobbies {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil en lugar de 3 */
+    }
+}
