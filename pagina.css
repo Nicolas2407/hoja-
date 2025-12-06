@@ -62,7 +62,29 @@ body {
      width: 280px; 
      margin-left: 55px;    
 }
+.side-text {
+    position: absolute;
+    left: 60px;
+    top: 100%;
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: 0 0;
+    color: var(--text-dark);
+    font-weight: 600;
+    letter-spacing: 2px;
+    z-index: 1;
+}
 
+.template-title {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+.template-note {
+    font-size: 0.8em;
+    margin-top: 0px;
+    top:20%;
+    font-weight: 500;
+}
 /* Yellow corner pieces (top + bottom) */
 .left .corner {
     position: absolute;
@@ -514,5 +536,25 @@ body {
     
     .hobbies {
         grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil en lugar de 3 */
+    }
+}
+@media (max-width: 900px) {
+
+    .side-text {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+
+        font-size: 0.7rem;
+        opacity: 0.7;
+        letter-spacing: 2px;
+
+        position: absolute;
+        right: 10px;     /* 👈 ahora vuelve a aparecer en pantalla */
+        top: 105%;       /* 👈 debajo del cuadro azul */
+        z-index: 50;     /* 👈 asegura que no quede oculto */
+    }
+
+    .left {
+        position: relative;
     }
 }
